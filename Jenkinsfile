@@ -3,6 +3,7 @@ pipeline {
     agent any
 
     stages {
+
         stage('Checkout Source Code') {
             steps {
                 echo 'Pulling code from Git repository...'
@@ -13,13 +14,15 @@ pipeline {
         stage('Build & Execute Script') {
             steps {
                 echo 'Running first.py...'
-                bat 'python first.py'
+
+                bat '"C:\\Users\\dhanv\\AppData\\Local\\Programs\\Python\\Python314\\python.exe" first.py'
             }
         }
 
         stage('Code Stability Check') {
             steps {
                 echo 'Verifying pipeline execution...'
+
                 bat 'echo "Python script executed successfully!"'
             }
         }
